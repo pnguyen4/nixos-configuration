@@ -60,6 +60,19 @@
     exportConfiguration = true;
   };
 
+  # XScreensaver and Screen Locking Settings
+  # Using the NixOS module (unlike home-manager's) installs the setuid xscreensaver-auth wrapper and the xscreensaver PAM service that unlocking needs.
+  services.xscreensaver.enable = true;
+  # The NixOS module has no settings option; xscreensaver reads these as X resources. Time units are minutes
+  services.xserver.displayManager.sessionCommands = ''
+    ${pkgs.xrdb}/bin/xrdb -merge <<EOF
+    xscreensaver.cycle: 5
+    xscreensaver.lock: true
+    xscreensaver.lockTimeout: 120
+    xscreensaver.timeout: 60
+    EOF
+  '';
+
     # This just handles all the dbus and systemd stuff automatically
   services.displayManager.gdm.enable = true;
   services.displayManager.defaultSession = "home-manager";
@@ -78,25 +91,24 @@
   };
 
   # Enable sound.
-  services.pulseaudio = {
-    enable = true;
-    support32Bit = true;
-    extraConfig = ''
-      load-module module-udev-detect tsched=0
-    '';
-    daemon.config = {
-      default-sample-rate = 48000;
-      alternate-sample-rate = 48000;
-    };
-  };
-  security.rtkit.enable = true;
-  services.pipewire.enable = false;
-  # services.pipewire = {
+  # services.pulseaudio = {
   #   enable = true;
-  #   alsa.enable = true;
-  #   alsa.support32Bit = true;
-  #   pulse.enable = true;
+  #   support32Bit = true;
+  #   extraConfig = ''
+  #     load-module module-udev-detect tsched=0
+  #   '';
+  #   daemon.config = {
+  #     default-sample-rate = 48000;
+  #     alternate-sample-rate = 48000;
+  #   };
   # };
+  security.rtkit.enable = true;  # real-time scheduling for PipeWire
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
 
   # Ricing
   programs.dconf.enable = true;
@@ -117,7 +129,7 @@
   nixpkgs.config.allowUnfree = true;
 
   # Security Settings
-  security.protectKernelImage = true;
+  # security.protectKernelImage = true; # turned off because it disables hibernate
   security.pam.services.gdm.enableGnomeKeyring = true;
   services.gnome.gnome-keyring.enable = true;
 

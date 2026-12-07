@@ -6,6 +6,7 @@
   home.packages = with pkgs; [
     #bluez                          # Bluetooth Support for Linux
     #bluez-tools                    # Command Line Bluetooth Manager for Bluez5
+    brightnessctl                  # Screen brightness CLI (replaces light)
     google-chrome
     #teamviewer
     runelite
@@ -91,16 +92,16 @@
   };
 
   home.file.".xbindkeysrc".text = ''
-    "pactl set-sink-volume @DEFAULT_SINK@ +1%"
+    "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+"
        XF86AudioRaiseVolume
 
-    "pactl set-sink-volume @DEFAULT_SINK@ -1%"
+    "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"
        XF86AudioLowerVolume
 
-    "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
        XF86AudioMute
 
-    "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
+    "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
        XF86AudioMicMute
 
     "xvkbd -text "\[Left]""

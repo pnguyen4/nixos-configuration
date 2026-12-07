@@ -20,11 +20,13 @@
     #unstable.nyxt
     obs-studio                     # Video Recording and Live Streaming Software
     prismlauncher                  # Open Source Minecraft Launcher
+    (callPackage ../../packages/jagex-launcher/package.nix { }) # Official Jagex Launcher (Linux beta)
     runelite                       # Old School Runescape
     signal-desktop                 # Encrypted Messaging
     vlc                            # Personally, just for CD/DVD playback
 
     # Development
+    unstable.claude-code
     racket                         # For SICP
 
     # Utilities
@@ -32,7 +34,7 @@
     autorandr                      # Create and Apply Display Profiles
     #bluez                          # Bluetooth Support for Linux
     #bluez-tools                    # Command Line Bluetooth Manager for Bluez5
-    # easyeffects                   # useless without pipewire
+    easyeffects                    # useless without pipewire
     #ffmpeg                         # Record, Convert, and Stream Audio and Video
     poppler-utils                  # Includes pdftotext utility for checking resume ATS friendliness
     smartmontools                  # Get HDD SMART Information
@@ -60,6 +62,9 @@
       }
     ];
   };
+
+  # Enable Desktop Compositor
+  services.picom.enable = true;
 
   services.polybar = {
     enable = true;
@@ -123,12 +128,20 @@
   };
 
   # My Cooler Master MM710 Thumb Button Preference
+  # Fires on button release via xdotool to avoid stuck autorepeat
   home.file.".xbindkeysrc".text = ''
-    "xvkbd -text "\[Left]""
-      m:0x0 + b:8
-    "xvkbd -text "\[Right]""
-      m:0x0 + b:9
+    "xdotool key Left"
+      b:8 + Release
+    "xdotool key Right"
+      b:9 + Release
   '';
+  # Previous config (xvkbd, fires on press):
+  # home.file.".xbindkeysrc".text = ''
+  #   "xvkbd -text "\[Left]""
+  #     m:0x0 + b:8
+  #   "xvkbd -text "\[Right]""
+  #     m:0x0 + b:9
+  # '';
 
   # Automatically Apply Monitor Settings On Boot
   programs.autorandr = {
@@ -146,7 +159,7 @@
             primary = true;
             position = "0x0";
             mode = "1920x1080";
-            rate = "119.98";
+            rate = "144.00";
           };
           "DisplayPort-3" = {
             enable = true;
@@ -154,7 +167,7 @@
             position = "1920x0";
             rotate = "right";
             mode = "1920x1200";
-            rate = "59.95";
+            rate = "60.00";
           };
         };
       };

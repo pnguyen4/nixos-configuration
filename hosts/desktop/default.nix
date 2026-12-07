@@ -112,7 +112,7 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.user = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "input" "video" "libvirtd" "networkmanager" "jupyter" "corectrl"];
+    extraGroups = [ "wheel" "input" "video" "networkmanager" "corectrl" ];
   };
 
   # List packages installed in system profile.
@@ -126,15 +126,32 @@
   # Power Savings
   # powerManagement.cpuFreqGovernor = "ondemand";
 
-  services.teamviewer.enable = true;
+  services.tailscale.enable = true;
+  # services.teamviewer.enable = true; # disable when not in use, root daemon has too many privs
   hardware.ledger.enable = true;
 
+  # Jellyfin Media Server
+  # Runs as its own `jellyfin` user with state in /var/lib/jellyfin; it can only read /srv/media
   services.jellyfin = {
     enable = true;
-    dataDir = "/home/user/jellyfin";
-    user = "user";
     openFirewall = true;
   };
+  # main user can write, jellyfin can only read, others no access. The setgid bit makes new files and folders inherit the jellyfin group.
+  systemd.tmpfiles.rules = [
+    "d /srv/media 2750 user jellyfin - -"
+  ];
+  systemd.services.jellyfin.serviceConfig = {
+    # Hide /home, /root and /run/user from the service entirely.
+    ProtectHome = true;
+    # Network: allow this machine, the home LAN and the public internet (for metadata/plugins); block every other private network, including Tailscale.
+    IPAddressAllow = [ "localhost" "192.168.1.0/24" ];
+    IPAddressDeny = [
+      "10.0.0.0/8" "172.16.0.0/12" "192.168.0.0/16"  # private IPv4
+      "100.64.0.0/10"                               # CGNAT / Tailscale
+      "fc00::/7"                                    # IPv6 ULA / Tailscale
+    ];
+  };
+
 
   # Samba for shared folder with virtual machine
 #  services.samba = {

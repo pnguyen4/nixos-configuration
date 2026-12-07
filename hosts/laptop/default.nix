@@ -68,7 +68,7 @@
     vSync = true;
   };
 
-  programs.light.enable = true;
+  # Brightness keys (actkbd runs as root, so no extra permissions needed)
   services.actkbd = {
     enable = true;
     # For some reason the correct keycode is whatever xev returns minus 8
@@ -76,28 +76,20 @@
       {
         keys = [ 224 ];
         events = [ "key" ];
-        command = "${pkgs.light}/bin/light -U 10";
+        command = "${pkgs.brightnessctl}/bin/brightnessctl set 10%-";
       }
       {
         keys = [ 225 ];
         events = [ "key" ];
-        command = "${pkgs.light}/bin/light -A 10";
+        command = "${pkgs.brightnessctl}/bin/brightnessctl set +10%";
       }
     ];
-  };
-
-  services.tlp = {
-    enable = true;
-    settings = {
-      CPU_SCALING_GOVERNOR_ON_BAT="powersave";
-      CPU_MAX_PERF_ON_BAT=75;
-    };
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.user = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "input" "video" "libvirtd" "networkmanager" "docker"];
+    extraGroups = [ "wheel" "input" "video" "libvirtd" "networkmanager" ];
   };
 
   # List packages installed in system profile.

@@ -91,6 +91,7 @@ in
     wireguard-tools                # For modern VPNs
     xbindkeys                      # Launch Cmds with Keyboard or Mouse Button
     xev                            # Prints Contents of X Events for Debugging
+    xscreensaver                   # xscreensaver-command/-settings (daemon runs via NixOS service)
     xvkbd                          # Virtual Keyboard Commands
     zip                            # Compressor/Archiver
   ];
@@ -278,19 +279,6 @@ in
     '';
   };
 
-  # Screensaver and Screen Locking Settings
-  services.xscreensaver = {
-    enable = true;
-    settings = {
-      cycle = 5;           # Change screensavers every 5 minutes
-      # dpmsEnabled = true;  # Enable display power management
-      # dpmsSuspend = 180;   # Go into power saving mode after 3 hours
-      lock = true;         # Ask for user password to reenter
-      lockTimeout = 120;   # Lock after (total) 2 hours idle
-      timeout = 60;        # Activate when idle for 1 hour
-    };
-  };
-
   # Network Manager System Tray Applet
   services.network-manager-applet.enable = true;
 
@@ -318,12 +306,12 @@ in
   # The Best Video Player
   programs.mpv = {
     enable = true;
-    config = {
-      interpolation = true; # not motion interpolation
-      profile = "gpu-hq";
-      tscale = "oversample";
-      video-sync = "display-resample";
-    };
+    # config = {
+    #   # interpolation = true; # not motion interpolation
+    #   profile = "gpu-hq";
+    #   tscale = "oversample";
+    #   video-sync = "display-resample";
+    # };
     # package = pkgs.mpv-unwrapped.override {
     #   cddaSupport = true;
     # };
@@ -346,6 +334,12 @@ in
           family = "iosevka";
         };
         size = 11;
+      };
+      window = {
+        padding = {
+          y = 5;
+          x = 5;
+        };
       };
       # Modus-Operandi Theme
       colors = {
