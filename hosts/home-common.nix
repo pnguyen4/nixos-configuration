@@ -23,7 +23,7 @@ in
     android-file-transfer          # Minimalist MTP client for android
     brave                 # Privacy Browser
     unstable.discord                        # Voice and Text Chat for Gamers
-    libreoffice-fresh
+    libreoffice
     qbittorrent                    # GUI Torrent Client
     # slack                          # Corporate IRC
     unstable.vscode
@@ -55,7 +55,7 @@ in
     pandoc                                    # Universal Document Converter
     pyright                                   # For Doom Emacs Python LSP Support
     ripgrep                                   # Doom Emacs Dependency
-    texlive.combined.scheme-full              # LaTeX Distribution
+    texliveFull                               # LaTeX Distribution
     xclip                                     # For emacs everywhere
     xdotool                                   # For emacs everywhere
     xprop                                     # For emacs everywhere
@@ -211,13 +211,13 @@ in
   # Window Switcher + Run Dialog (dmenu replacement)
   programs.rofi = {
     enable = true;
-    extraConfig = {
+    settings = {
+      font = "IBM Plex Sans 11";
       icon-theme = "Papirus";
       modi = "drun,window";
       show-icons = true;
+      terminal = "alacritty";
     };
-    font = "IBM Plex Sans 11";
-    terminal = "alacritty";
     theme = "Paper";
   };
 
